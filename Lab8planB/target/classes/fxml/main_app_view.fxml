@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.favour.client.MainAppController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label fx:id="currentUserLabel" text="%main.welcomeMessage" />
+        <ComboBox fx:id="languageComboBox" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="%main.logoutButton" onAction="#handleLogout" />
+    </HBox>
+
+    <TabPane fx:id="mainTabPane" VBox.vgrow="ALWAYS">
+        <!-- ADDED fx:id="tableTab" -->
+        <Tab fx:id="tableTab" text="%main.tableTab">
+            <VBox spacing="5">
+                <HBox spacing="5">
+                    <TextField fx:id="filterField" promptText="%main.filterPrompt" HBox.hgrow="ALWAYS"/>
+                    <Button text="%main.clearFilterButton" onAction="#clearFilter"/>
+                </HBox>
+                <TableView fx:id="musicBandTable" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                    <contextMenu> <ContextMenu fx:id="tableContextMenu">
+                        <items>
+                            <MenuItem fx:id="editMenuItem" text="%main.editMenuItem" onAction="#handleEditMusicBand"/>
+                            <MenuItem fx:id="deleteMenuItem" text="%main.deleteMenuItem" onAction="#handleDeleteMusicBand"/>
+                        </items>
+                    </ContextMenu>
+                    </contextMenu>
+                </TableView>
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <Label text="%main.commandLabel" />
+                    <TextField fx:id="commandField" promptText="%main.enterCommandPrompt" HBox.hgrow="ALWAYS" onAction="#handleCommandEnter" />
+                    <Button text="%main.executeCommandButton" onAction="#handleExecuteCommand" />
+                    <Label fx:id="commandMessageLabel" textFill="BLUE" />
+                </HBox>
+            </VBox>
+        </Tab>
+        <!-- ADDED fx:id="visualizationTab" -->
+        <Tab fx:id="visualizationTab" text="%main.visualizationTab">
+            <BorderPane>
+                <center>
+                    <Canvas fx:id="visualizationCanvas" width="800" height="600" />
+                </center>
+                <bottom>
+                    <Label fx:id="visualizationInfoLabel" alignment="CENTER" textAlignment="CENTER" />
+                </bottom>
+            </BorderPane>
+        </Tab>
+    </TabPane>
+
+</VBox>

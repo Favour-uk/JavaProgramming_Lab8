@@ -1,0 +1,2352 @@
+----- File: ./src/main/resources/logback.xml -----
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="info">
+        <appender-ref ref="STDOUT" />
+    </root>
+</configuration>
+
+----- File: ./src/main/resources/locales/messages_en_US.properties -----
+# English Properties File (messages_en_US.properties)
+
+# Authentication View (auth_view.fxml)
+auth.title=Authentication
+auth.loginButton=Login
+auth.registerButton=Register
+auth.usernamePrompt=Username:
+auth.passwordPrompt=Password:
+auth.languagePrompt=Choose Language:
+auth.loginSuccess=Login successful!
+auth.loginFailed=Invalid login or password.
+auth.registerSuccess=Registration successful! Please login.
+auth.registerFailed=Registration failed. Username might be taken.
+auth.enterLoginPrompt=Enter your login:
+auth.enterPasswordPrompt=Enter your password:
+
+# Main Application View (main_app_view.fxml)
+main.title=Music Band Management
+main.welcomeMessage=Welcome, {0}!
+main.tableTab=Collection Table
+main.visualizationTab=Visualization
+main.filterPrompt=Filter table...
+main.enterCommandPrompt=Enter command...
+main.logoutButton=Logout
+main.editMenuItem=Edit Band
+main.deleteMenuItem=Delete Band
+main.confirmDeleteTitle=Confirm Deletion
+main.confirmDeleteHeader=Are you sure you want to delete "%s"?
+main.confirmDeleteContent=This action cannot be undone.
+
+# Table Column Headers (used in MainAppController)
+table.idColumn=ID
+table.nameColumn=Name
+table.ownerColumn=Owner
+table.creationDate=Creation Date
+table.participantsColumn=Participants
+table.singlesColumn=Singles
+table.genreColumn=Genre
+table.albumNameColumn=Album Name
+table.albumTracksColumn=Album Tracks
+table.albumLengthColumn=Album Length
+table.coordinatesX=X
+table.coordinatesY=Y
+
+# Music Band Input Dialog (music_band_input_dialog.fxml)
+bandInput.addTitle=Add New Music Band
+bandInput.editTitle=Edit Music Band
+bandInput.name=Name:
+bandInput.coordinates=Coordinates:
+bandInput.xCoord=X:
+bandInput.yCoord=Y:
+bandInput.participants=Number of Participants:
+bandInput.singles=Singles Count:
+bandInput.genre=Genre:
+bandInput.bestAlbum=Best Album:
+bandInput.albumName=Album Name:
+bandInput.albumTracks=Tracks:
+bandInput.albumLength=Length (optional):
+bandInput.saveButton=Save
+bandInput.cancelButton=Cancel
+
+# Common Error Messages
+error.validation=Validation Error
+error.invalidInput=Invalid Input
+error.connection=Connection Error
+error.dataFormat=Data Format Error
+error.general=An error occurred.
+
+----- File: ./src/main/resources/locales/messages_pt.properties -----
+app.title=Gerenciador de Bandas de Música
+auth.loginButton=Entrar
+auth.registerButton=Registrar
+auth.usernamePrompt=Nome de usuário:
+auth.passwordPrompt=Senha:
+auth.languagePrompt=Idioma
+auth.emptyFieldsError=Por favor, preencha todos os campos.
+auth.connectionError=Erro de conexão:
+auth.registrationSuccess=Registro bem-sucedido! Agora você pode fazer login.
+main.welcomeMessage=Bem-vindo, %s!
+main.tableTab=Tabela da Coleção
+main.visualizationTab=Visualização
+main.logoutButton=Sair
+main.filterPrompt=Filtrar...
+main.clearFilterButton=Limpar filtro
+main.commandLabel=Comando:
+main.enterCommandPrompt=Digite o comando...
+main.executeCommandButton=Executar
+main.confirmDeleteTitle=Confirmação de Exclusão
+main.confirmDeleteHeader=Tem certeza de que deseja excluir a banda "%s"?
+main.confirmDeleteContent=Esta ação é irreversível.
+main.editMenuItem=Editar
+main.deleteMenuItem=Excluir
+bandInput.addTitle=Adicionar Nova Banda de Música
+bandInput.editTitle=Editar Banda de Música
+bandInput.nameLabel=Nome:
+bandInput.xCoordLabel=Coordenada X:
+bandInput.yCoordLabel=Coordenada Y:
+bandInput.participantsLabel=Participantes:
+bandInput.singlesLabel=Singles:
+bandInput.genreLabel=Gênero:
+bandInput.albumNameLabel=Nome do Álbum:
+bandInput.albumTracksLabel=Faixas do Álbum:
+bandInput.albumLengthLabel=Duração do Álbum (min):
+bandInput.okButton=OK
+bandInput.cancelButton=Cancelar
+table.idColumn=ID
+table.nameColumn=Nome
+table.ownerColumn=Proprietário
+table.participantsColumn=Participantes
+table.singlesColumn=Singles
+table.genreColumn=Gênero
+table.albumNameColumn=Nome do Álbum
+table.albumTracksColumn=Faixas do Álbum
+table.albumLengthColumn=Duração do Álbum
+table.coordinatesXColumn=X
+table.coordinatesYColumn=Y
+table.creationDateColumn=Data de Criação
+
+----- File: ./src/main/resources/locales/messages_it.properties -----
+app.title=Gestore di Bande Musicali
+auth.loginButton=Accedi
+auth.registerButton=Registrati
+auth.usernamePrompt=Nome utente:
+auth.passwordPrompt=Password:
+auth.languagePrompt=Lingua
+auth.emptyFieldsError=Si prega di compilare tutti i campi.
+auth.connectionError=Errore di connessione:
+auth.registrationSuccess=Registrazione riuscita! Ora puoi accedere.
+main.welcomeMessage=Benvenuto, %s!
+main.tableTab=Tabella Collezione
+main.visualizationTab=Visualizzazione
+main.logoutButton=Esci
+main.filterPrompt=Filtra...
+main.clearFilterButton=Cancella filtro
+main.commandLabel=Comando:
+main.enterCommandPrompt=Inserisci comando...
+main.executeCommandButton=Esegui
+main.confirmDeleteTitle=Conferma Eliminazione
+main.confirmDeleteHeader=Sei sicuro di voler eliminare la band "%s"?
+main.confirmDeleteContent=Questa azione è irreversibile.
+main.editMenuItem=Modifica
+main.deleteMenuItem=Elimina
+bandInput.addTitle=Aggiungi Nuova Banda Musicale
+bandInput.editTitle=Modifica Banda Musicale
+bandInput.nameLabel=Nome:
+bandInput.xCoordLabel=Coordinata X:
+bandInput.yCoordLabel=Coordinata Y:
+bandInput.participantsLabel=Partecipanti:
+bandInput.singlesLabel=Singoli:
+bandInput.genreLabel=Genere:
+bandInput.albumNameLabel=Nome Album:
+bandInput.albumTracksLabel=Tracce Album:
+bandInput.albumLengthLabel=Durata Album (min):
+bandInput.okButton=OK
+bandInput.cancelButton=Annulla
+table.idColumn=ID
+table.nameColumn=Nome
+table.ownerColumn=Proprietario
+table.participantsColumn=Partecipanti
+table.singlesColumn=Singoli
+table.genreColumn=Genere
+table.albumNameColumn=Nome Album
+table.albumTracksColumn=Tracce Album
+table.albumLengthColumn=Durata Album
+table.coordinatesXColumn=X
+table.coordinatesYColumn=Y
+table.creationDateColumn=Data Creazione
+
+----- File: ./src/main/resources/locales/messages_ru.properties -----
+app.title=Менеджер музыкальных групп
+auth.loginButton=Войти
+auth.registerButton=Зарегистрироваться
+auth.usernamePrompt=Имя пользователя:
+auth.passwordPrompt=Пароль:
+auth.languagePrompt=Язык
+auth.emptyFieldsError=Пожалуйста, заполните все поля.
+auth.connectionError=Ошибка соединения:
+auth.registrationSuccess=Регистрация прошла успешно! Теперь вы можете войти.
+main.welcomeMessage=Добро пожаловать, %s!
+main.tableTab=Таблица коллекции
+main.visualizationTab=Визуализация
+main.logoutButton=Выйти
+main.filterPrompt=Фильтр...
+main.clearFilterButton=Очистить фильтр
+main.commandLabel=Команда:
+main.enterCommandPrompt=Введите команду...
+main.executeCommandButton=Выполнить
+main.confirmDeleteTitle=Подтверждение удаления
+main.confirmDeleteHeader=Вы уверены, что хотите удалить группу "%s"?
+main.confirmDeleteContent=Это действие необратимо.
+main.editMenuItem=Редактировать
+main.deleteMenuItem=Удалить
+bandInput.addTitle=Добавить новую музыкальную группу
+bandInput.editTitle=Редактировать музыкальную группу
+bandInput.nameLabel=Имя:
+bandInput.xCoordLabel=Координата X:
+bandInput.yCoordLabel=Координата Y:
+bandInput.participantsLabel=Участники:
+bandInput.singlesLabel=Синглы:
+bandInput.genreLabel=Жанр:
+bandInput.albumNameLabel=Название альбома:
+bandInput.albumTracksLabel=Треки в альбоме:
+bandInput.albumLengthLabel=Длина альбома (мин):
+bandInput.okButton=ОК
+bandInput.cancelButton=Отмена
+table.idColumn=ID
+table.nameColumn=Имя
+table.ownerColumn=Владелец
+table.participantsColumn=Участники
+table.singlesColumn=Синглы
+table.genreColumn=Жанр
+table.albumNameColumn=Название альбома
+table.albumTracksColumn=Треки альбома
+table.albumLengthColumn=Длина альбома
+table.coordinatesXColumn=X
+table.coordinatesYColumn=Y
+table.creationDateColumn=Дата создания
+
+----- File: ./src/main/resources/fxml/music_band_input_dialog.fxml -----
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<DialogPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.favour.client.MusicBandInputDialogController">
+    <content>
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <Label text="%bandInput.nameLabel" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <Label text="%bandInput.xCoordLabel" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="xCoordField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <Label text="%bandInput.yCoordLabel" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="yCoordField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <Label text="%bandInput.participantsLabel" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="participantsField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+            <Label text="%bandInput.singlesLabel" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <TextField fx:id="singlesField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+            <Label text="%bandInput.genreLabel" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <ComboBox fx:id="genreComboBox" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+            <Label text="%bandInput.albumNameLabel" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+            <TextField fx:id="albumNameField" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+            <Label text="%bandInput.albumTracksLabel" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+            <TextField fx:id="albumTracksField" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+            <Label text="%bandInput.albumLengthLabel" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+            <TextField fx:id="albumLengthField" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+        </GridPane>
+    </content>
+    <buttonTypes>
+        <ButtonType fx:id="okButtonType" buttonData="OK_DONE" text="%bandInput.okButton" />
+        <ButtonType buttonData="CANCEL_CLOSE" text="%bandInput.cancelButton" />
+    </buttonTypes>
+</DialogPane>
+
+----- File: ./src/main/resources/fxml/auth_view.fxml -----
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ComboBox?>
+
+<VBox alignment="CENTER" spacing="10" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.favour.client.AuthController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="%auth.usernamePrompt" />
+    <TextField fx:id="usernameField" promptText="%auth.usernamePrompt" />
+
+    <Label text="%auth.passwordPrompt" />
+    <PasswordField fx:id="passwordField" promptText="%auth.passwordPrompt" />
+
+    <ComboBox fx:id="languageComboBox" promptText="%auth.languagePrompt" />
+
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <javafx.scene.layout.ColumnConstraints hgrow="SOMETIMES" percentWidth="50.0" />
+            <javafx.scene.layout.ColumnConstraints hgrow="SOMETIMES" percentWidth="50.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <javafx.scene.layout.RowConstraints vgrow="SOMETIMES" />
+        </rowConstraints>
+        <Button fx:id="loginButton" onAction="#handleLogin" text="%auth.loginButton" maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Button fx:id="registerButton" onAction="#handleRegister" text="%auth.registerButton" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+    </GridPane>
+
+    <Label fx:id="messageLabel" textFill="RED" />
+</VBox>
+
+----- File: ./src/main/resources/fxml/main_app_view.fxml -----
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.favour.client.MainAppController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label fx:id="currentUserLabel" text="%main.welcomeMessage" />
+        <ComboBox fx:id="languageComboBox" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="%main.logoutButton" onAction="#handleLogout" />
+    </HBox>
+
+    <TabPane fx:id="mainTabPane" VBox.vgrow="ALWAYS">
+        <Tab text="%main.tableTab">
+            <VBox spacing="5">
+                <HBox spacing="5">
+                    <TextField fx:id="filterField" promptText="%main.filterPrompt" HBox.hgrow="ALWAYS"/>
+                    <Button text="%main.clearFilterButton" onAction="#clearFilter"/>
+                </HBox>
+                <TableView fx:id="musicBandTable" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                </TableView>
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <Label text="%main.commandLabel" />
+                    <TextField fx:id="commandField" promptText="%main.enterCommandPrompt" HBox.hgrow="ALWAYS" onAction="#handleCommandEnter" />
+                    <Button text="%main.executeCommandButton" onAction="#handleExecuteCommand" />
+                    <Label fx:id="commandMessageLabel" textFill="BLUE" />
+                </HBox>
+            </VBox>
+        </Tab>
+        <Tab text="%main.visualizationTab">
+            <BorderPane>
+                <center>
+                    <Canvas fx:id="visualizationCanvas" width="800" height="600" />
+                </center>
+                <bottom>
+                    <Label fx:id="visualizationInfoLabel" alignment="CENTER" textAlignment="CENTER" />
+                </bottom>
+            </BorderPane>
+        </Tab>
+    </TabPane>
+
+    <ContextMenu fx:id="tableContextMenu">
+        <items>
+            <MenuItem fx:id="editMenuItem" text="%main.editMenuItem" onAction="#handleEditMusicBand"/>
+            <MenuItem fx:id="deleteMenuItem" text="%main.deleteMenuItem" onAction="#handleDeleteMusicBand"/>
+        </items>
+    </ContextMenu>
+</VBox>
+
+----- File: ./src/main/java/org/favour/dto/ResponseDTO.java -----
+package org.favour.dto;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.io.Serializable; // <--- IMPORT THIS
+
+public class ResponseDTO implements Serializable { // <--- IMPLEMENT THIS INTERFACE
+    private static final long serialVersionUID = 1L; // <--- ADD THIS SERIAL VERSION UID (highly recommended)
+
+    public final boolean success;
+    public final Object  payload;
+
+    @JsonCreator
+    public ResponseDTO(@JsonProperty("success") boolean success,
+                       @JsonProperty("payload") Object payload){
+        this.success = success;
+        this.payload = payload;
+    }
+}
+
+----- File: ./src/main/java/org/favour/dto/RequestDTO.java -----
+package org.favour.dto;
+
+import org.favour.model.MusicBand;
+import java.io.Serializable;
+
+public class RequestDTO implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    public String    command;
+    public String[]  args;
+    public String    login, password;
+    public MusicBand musicBand;
+    public Long      id; // <--- CHANGE THIS FROM Integer TO Long
+
+    // No-arg constructor for Jackson deserialization
+    public RequestDTO() {}
+
+    // Getters for convenience
+    public String getCommand() {
+        return command;
+    }
+
+    public String[] getArgs() {
+        return args;
+    }
+
+    public String getLogin() {
+        return login;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public MusicBand getMusicBand() {
+        return musicBand;
+    }
+
+    public Long getId() { // <--- CHANGE THIS RETURN TYPE TO Long
+        return id;
+    }
+}
+
+----- File: ./src/main/java/org/favour/server/CollectionManager.java -----
+package org.favour.server.collection;
+
+import org.favour.dto.ResponseDTO;
+import org.favour.model.MusicBand;
+
+import java.time.ZonedDateTime;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.logging.Logger;
+
+public class CollectionManager {
+
+    private static final Logger logger = Logger.getLogger(CollectionManager.class.getName());
+    // Use LinkedHashSet to maintain insertion order (or at least predictable iteration)
+    private Set<MusicBand> musicBands = Collections.synchronizedSet(new LinkedHashSet<>());
+    private ZonedDateTime initializationDate;
+    private AtomicLong nextId = new AtomicLong(1); // For assigning unique IDs
+
+    public CollectionManager() {
+        this.initializationDate = ZonedDateTime.now();
+        logger.info("CollectionManager initialized. Collection type: " + musicBands.getClass().getName());
+    }
+
+    public synchronized Set<MusicBand> getAllMusicBands() {
+        // Return a copy to prevent concurrent modification issues
+        return new LinkedHashSet<>(musicBands);
+    }
+
+    public ResponseDTO addMusicBand(MusicBand band) {
+        if (band == null) {
+            return new ResponseDTO(false, "Music band object cannot be null.");
+        }
+        // Assign ID if not already set (e.g., if client didn't provide)
+        if (band.getId() == null || band.getId() == 0) {
+            band.setId(nextId.getAndIncrement());
+        } else {
+            // If client provides ID, ensure uniqueness or update nextId
+            // For simplicity, we'll just increment, but a real ID system is more robust
+            if (musicBands.stream().anyMatch(mb -> mb.getId().equals(band.getId()))) {
+                return new ResponseDTO(false, "Music band with ID " + band.getId() + " already exists.");
+            }
+            if (band.getId() >= nextId.get()) {
+                nextId.set(band.getId() + 1);
+            }
+        }
+        band.setCreationDate(ZonedDateTime.now()); // Set creation date on server side
+        if (musicBands.add(band)) {
+            logger.info("Added music band: " + band.getName() + " (ID: " + band.getId() + ")");
+            return new ResponseDTO(true, "Music band '" + band.getName() + "' added successfully. ID: " + band.getId());
+        }
+        return new ResponseDTO(false, "Failed to add music band."); // Should not happen with LinkedHashSet unless duplicate by identity
+    }
+
+    public ResponseDTO updateMusicBand(Long id, MusicBand updatedBand, String owner) {
+        if (id == null || updatedBand == null) {
+            return new ResponseDTO(false, "ID and music band object cannot be null for update.");
+        }
+
+        Optional<MusicBand> existingBandOpt = musicBands.stream()
+                .filter(mb -> mb.getId().equals(id))
+                .findFirst();
+
+        if (existingBandOpt.isEmpty()) {
+            return new ResponseDTO(false, "Music band with ID " + id + " not found.");
+        }
+
+        MusicBand existingBand = existingBandOpt.get();
+        if (!existingBand.getOwner().equals(owner)) {
+            return new ResponseDTO(false, "You do not own this music band and cannot update it.");
+        }
+
+        // Remove old and add new (or update fields)
+        musicBands.remove(existingBand);
+        updatedBand.setId(id); // Ensure ID is preserved
+        updatedBand.setCreationDate(existingBand.getCreationDate()); // Preserve original creation date
+        updatedBand.setOwner(owner); // Ensure owner is preserved
+
+        if (musicBands.add(updatedBand)) {
+            logger.info("Updated music band: " + updatedBand.getName() + " (ID: " + id + ")");
+            return new ResponseDTO(true, "Music band with ID " + id + " updated successfully.");
+        } else {
+            // This case should ideally not happen if remove was successful
+            logger.warning("Failed to add updated music band after removal for ID: " + id);
+            return new ResponseDTO(false, "Failed to update music band.");
+        }
+    }
+
+    public ResponseDTO removeMusicBand(Long id, String owner) {
+        if (id == null) {
+            return new ResponseDTO(false, "ID cannot be null for removal.");
+        }
+
+        Optional<MusicBand> bandToRemoveOpt = musicBands.stream()
+                .filter(mb -> mb.getId().equals(id))
+                .findFirst();
+
+        if (bandToRemoveOpt.isEmpty()) {
+            return new ResponseDTO(false, "Music band with ID " + id + " not found.");
+        }
+
+        MusicBand bandToRemove = bandToRemoveOpt.get();
+        if (!bandToRemove.getOwner().equals(owner)) {
+            return new ResponseDTO(false, "You do not own this music band and cannot remove it.");
+        }
+
+        if (musicBands.remove(bandToRemove)) {
+            logger.info("Removed music band: " + bandToRemove.getName() + " (ID: " + id + ")");
+            return new ResponseDTO(true, "Music band with ID " + id + " removed successfully.");
+        }
+        return new ResponseDTO(false, "Failed to remove music band.");
+    }
+
+    public ResponseDTO clearCollection(String owner) {
+        int initialSize = musicBands.size();
+        musicBands.removeIf(band -> band.getOwner().equals(owner));
+        int removedCount = initialSize - musicBands.size();
+        if (removedCount > 0) {
+            logger.info("Cleared " + removedCount + " music bands for owner: " + owner);
+            return new ResponseDTO(true, "Cleared " + removedCount + " of your music bands from the collection.");
+        } else {
+            return new ResponseDTO(true, "No music bands found to clear for your user.");
+        }
+    }
+
+    public ResponseDTO getCollectionInfo() {
+        String info = String.format(
+                "Collection Type: %s\n" +
+                        "Number of elements: %d\n" +
+                        "Initialization Date: %s",
+                musicBands.getClass().getName(),
+                musicBands.size(),
+                initializationDate.format(java.time.format.DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.MEDIUM))
+        );
+        return new ResponseDTO(true, info);
+    }
+}
+
+----- File: ./src/main/java/org/favour/server/util/PasswordHasher.java -----
+package org.favour.server.util;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
+import java.util.Objects;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+public class PasswordHasher {
+
+    private static final Logger logger = Logger.getLogger(PasswordHasher.class.getName());
+
+    // IMPORTANT: For production, use a library like BCrypt or Argon2, NOT SHA-256 directly for passwords.
+    // This is a basic example for functionality, not security.
+    public static String hashPassword(String password) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(password.getBytes(StandardCharsets.UTF_8));
+            return Base64.getEncoder().encodeToString(hash);
+        } catch (NoSuchAlgorithmException e) {
+            logger.log(Level.SEVERE, "SHA-256 algorithm not found!", e);
+            throw new RuntimeException("Error hashing password", e);
+        }
+    }
+
+    public static boolean checkPassword(String plainPassword, String hashedPassword) {
+        return Objects.equals(hashPassword(plainPassword), hashedPassword);
+    }
+}
+
+----- File: ./src/main/java/org/favour/server/ServerApp.java -----
+package org.favour.server;
+
+import org.favour.server.auth.AuthService;
+import org.favour.server.collection.CollectionManager;
+
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+public class ServerApp {
+
+    private static final Logger logger = Logger.getLogger(ServerApp.class.getName());
+    private static final int PORT = 8080; // Make sure this matches the port in ClientNetworkManager
+
+    private static AuthService authService;
+    private static CollectionManager collectionManager;
+    private static ExecutorService clientPool;
+
+    public static void main(String[] args) {
+        // Initialize services
+        authService = new AuthService();
+        collectionManager = new CollectionManager();
+        clientPool = Executors.newFixedThreadPool(10); // A pool for handling client connections
+
+        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
+            logger.info("Server started on port " + PORT);
+            logger.info("Waiting for client connections...");
+
+            while (!serverSocket.isClosed()) {
+                Socket clientSocket = serverSocket.accept(); // Blocks until a client connects
+                logger.info("New client connected: " + clientSocket.getInetAddress().getHostAddress());
+                clientPool.execute(new ClientHandler(clientSocket, authService, collectionManager));
+            }
+
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Server error: " + e.getMessage(), e);
+        } finally {
+            // Shutdown the thread pool gracefully
+            if (clientPool != null) {
+                clientPool.shutdown();
+                try {
+                    if (!clientPool.awaitTermination(60, TimeUnit.SECONDS)) {
+                        clientPool.shutdownNow();
+                    }
+                } catch (InterruptedException e) {
+                    clientPool.shutdownNow();
+                    Thread.currentThread().interrupt();
+                }
+            }
+            logger.info("Server shut down.");
+        }
+    }
+}
+
+----- File: ./src/main/java/org/favour/server/AuthService.java -----
+package org.favour.server.auth;
+
+import org.favour.dto.ResponseDTO;
+import org.favour.server.util.PasswordHasher; // Assuming PasswordHasher is in server.util
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.logging.Logger;
+
+public class AuthService {
+
+    private static final Logger logger = Logger.getLogger(AuthService.class.getName());
+    // In-memory user storage: username -> hashedPassword
+    private Map<String, String> users = new HashMap<>();
+
+    public AuthService() {
+        // Add some default users for testing (hashed passwords)
+        users.put("testuser", PasswordHasher.hashPassword("testpass"));
+        users.put("admin", PasswordHasher.hashPassword("admin"));
+        logger.info("AuthService initialized with default users.");
+    }
+
+    public ResponseDTO register(String username, String password) {
+        if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
+            return new ResponseDTO(false, "Username and password cannot be empty.");
+        }
+        if (users.containsKey(username)) {
+            return new ResponseDTO(false, "Username '" + username + "' is already taken.");
+        }
+
+        String hashedPassword = PasswordHasher.hashPassword(password);
+        users.put(username, hashedPassword);
+        logger.info("User registered: " + username);
+        return new ResponseDTO(true, "User '" + username + "' registered successfully.");
+    }
+
+    public ResponseDTO login(String username, String password) {
+        if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
+            return new ResponseDTO(false, "Username and password cannot be empty.");
+        }
+        String storedHashedPassword = users.get(username);
+        if (storedHashedPassword == null) {
+            return new ResponseDTO(false, "User '" + username + "' not found.");
+        }
+
+        if (PasswordHasher.checkPassword(password, storedHashedPassword)) {
+            logger.info("User logged in: " + username);
+            return new ResponseDTO(true, "Login successful for user: " + username);
+        } else {
+            logger.warning("Failed login attempt for user: " + username);
+            return new ResponseDTO(false, "Invalid username or password.");
+        }
+    }
+
+    // Helper method for ClientHandler to verify credentials for subsequent commands
+    public boolean authenticate(String username, String password) {
+        String storedHashedPassword = users.get(username);
+        return storedHashedPassword != null && PasswordHasher.checkPassword(password, storedHashedPassword);
+    }
+}
+
+----- File: ./src/main/java/org/favour/server/ClientHandler.java -----
+package org.favour.server;
+
+import org.favour.dto.RequestDTO;
+import org.favour.dto.ResponseDTO;
+import org.favour.server.auth.AuthService;
+import org.favour.server.collection.CollectionManager;
+import org.favour.model.MusicBand; // Assuming MusicBand is in a shared module or copied
+
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+public class ClientHandler implements Runnable {
+
+    private static final Logger logger = Logger.getLogger(ClientHandler.class.getName());
+    private final Socket clientSocket;
+    private final AuthService authService;
+    private final CollectionManager collectionManager;
+    private String authenticatedUser = null; // Store authenticated username for current session
+
+    public ClientHandler(Socket clientSocket, AuthService authService, CollectionManager collectionManager) {
+        this.clientSocket = clientSocket;
+        this.authService = authService;
+        this.collectionManager = collectionManager;
+    }
+
+    @Override
+    public void run() {
+        try (
+                ObjectOutputStream oos = new ObjectOutputStream(clientSocket.getOutputStream());
+                ObjectInputStream ois = new ObjectInputStream(clientSocket.getInputStream())
+        ) {
+            RequestDTO request;
+            while ((request = (RequestDTO) ois.readObject()) != null) {
+                logger.info("Received request: " + request.command + " from " + clientSocket.getInetAddress().getHostAddress());
+                ResponseDTO response = processRequest(request);
+                oos.writeObject(response);
+                oos.flush();
+                logger.info("Sent response for command: " + request.command + " to " + clientSocket.getInetAddress().getHostAddress());
+
+                // If a logout command is processed, terminate this handler for the client
+                if ("logout".equalsIgnoreCase(request.command)) {
+                    authenticatedUser = null;
+                    logger.info("Client " + clientSocket.getInetAddress().getHostAddress() + " logged out. Terminating handler.");
+                    break;
+                }
+            }
+        } catch (IOException | ClassNotFoundException e) {
+            logger.log(Level.WARNING, "Error handling client " + clientSocket.getInetAddress().getHostAddress() + ": " + e.getMessage(), e);
+        } finally {
+            try {
+                clientSocket.close();
+                logger.info("Client disconnected: " + clientSocket.getInetAddress().getHostAddress());
+            } catch (IOException e) {
+                logger.log(Level.SEVERE, "Error closing client socket: " + e.getMessage(), e);
+            }
+        }
+    }
+
+    private ResponseDTO processRequest(RequestDTO request) {
+        // Authenticate user for commands other than login/register
+        if (!"login".equalsIgnoreCase(request.command) && !"register".equalsIgnoreCase(request.command)) {
+            // Simple session management: re-authenticate or check token
+            // For now, re-authenticate on every request for simplicity or rely on passed login/password.
+            // A real app would use session IDs or tokens.
+            if (request.login == null || request.password == null || !authService.authenticate(request.login, request.password)) {
+                return new ResponseDTO(false, "Authentication required or failed for command: " + request.command);
+            }
+            authenticatedUser = request.login; // Set authenticated user for this handler
+        }
+
+
+        switch (request.command.toLowerCase()) {
+            case "login":
+                return authService.login(request.login, request.password);
+            case "register":
+                return authService.register(request.login, request.password);
+            case "show":
+                if (authenticatedUser == null) return new ResponseDTO(false, "Not authenticated.");
+                return new ResponseDTO(true, new ArrayList<>(collectionManager.getAllMusicBands())); // Return as ArrayList
+            case "add":
+                if (authenticatedUser == null) return new ResponseDTO(false, "Not authenticated.");
+                if (request.musicBand == null) return new ResponseDTO(false, "MusicBand object is missing for 'add' command.");
+                request.musicBand.setOwner(authenticatedUser); // Set owner from authenticated user
+                return collectionManager.addMusicBand(request.musicBand);
+            case "update":
+                if (authenticatedUser == null) return new ResponseDTO(false, "Not authenticated.");
+                if (request.id == null || request.musicBand == null) return new ResponseDTO(false, "ID or MusicBand object missing for 'update' command.");
+                request.musicBand.setOwner(authenticatedUser); // Ensure owner is current user
+                return collectionManager.updateMusicBand(request.id, request.musicBand, authenticatedUser);
+            case "remove_by_id":
+                if (authenticatedUser == null) return new ResponseDTO(false, "Not authenticated.");
+                if (request.id == null) return new ResponseDTO(false, "ID missing for 'remove_by_id' command.");
+                return collectionManager.removeMusicBand(request.id, authenticatedUser);
+            case "clear":
+                if (authenticatedUser == null) return new ResponseDTO(false, "Not authenticated.");
+                return collectionManager.clearCollection(authenticatedUser);
+            case "info":
+                if (authenticatedUser == null) return new ResponseDTO(false, "Not authenticated.");
+                return collectionManager.getCollectionInfo();
+            case "help":
+                // Provide a list of supported commands
+                return new ResponseDTO(true, "Supported commands: login, register, show, add, update {id}, remove_by_id {id}, clear, info, help, logout.");
+            case "exit": // Client exit command
+                authenticatedUser = null; // Clear session
+                return new ResponseDTO(true, "Exiting session.");
+            case "logout": // Client logout command
+                authenticatedUser = null; // Clear session
+                return new ResponseDTO(true, "Logged out successfully.");
+            default:
+                return new ResponseDTO(false, "Unknown command: " + request.command);
+        }
+    }
+}
+
+----- File: ./src/main/java/org/favour/model/MusicGenre.java -----
+package org.favour.model;
+
+public enum MusicGenre {
+    RAP,
+    HIP_HOP,
+    JAZZ,
+    BLUES,
+    POP
+}
+
+
+----- File: ./src/main/java/org/favour/model/Album.java -----
+package org.favour.model;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.io.Serializable;
+
+public class Album implements Serializable {
+    private String name;
+    private int tracks;
+    private Integer length; // nullable
+
+    // Add a no-arg constructor for Jackson deserialization
+    public Album() {}
+
+    @JsonCreator
+    public Album(@JsonProperty("name") String name,
+                 @JsonProperty("tracks") int tracks,
+                 @JsonProperty("length") Integer length){
+        if(name==null||name.isBlank()) throw new IllegalArgumentException("Album name cannot be empty.");
+        if(tracks<=0)            throw new IllegalArgumentException("Album tracks must be > 0.");
+        if(length!=null&&length<=0) throw new IllegalArgumentException("Album length must be > 0.");
+        this.name=name.trim();
+        this.tracks=tracks;
+        this.length=length;
+    }
+    public String getName(){return name;}
+    public int    getTracks(){return tracks;}
+    public Integer getLength(){return length;}
+
+    // Setters for Jackson (needed if not using @JsonCreator with all-args constructor)
+    public void setName(String name) { this.name = name; }
+    public void setTracks(int tracks) { this.tracks = tracks; }
+    public void setLength(Integer length) { this.length = length; }
+
+
+    @Override public String toString(){
+        return name+" ("+tracks+" tracks, "+(length==null?"?":length)+" mins)";
+    }
+}
+
+----- File: ./src/main/java/org/favour/model/Coordinates.java -----
+package org.favour.model;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.io.Serializable;
+
+public class Coordinates implements Serializable {
+    private long x;
+    private long y;
+
+    // No-arg constructor for Jackson deserialization
+    public Coordinates() {}
+
+    @JsonCreator
+    public Coordinates(@JsonProperty("x") long x, @JsonProperty("y") long y) {
+        this.x = x;
+        this.y = y;
+    }
+    public long getX() { return x; }
+    public long getY() { return y; }
+
+    // Setters for Jackson
+    public void setX(long x) { this.x = x; }
+    public void setY(long y) { this.y = y; }
+
+    @Override
+    public String toString() {
+        return "(" + x + ", " + y + ")";
+    }
+}
+
+----- File: ./src/main/java/org/favour/model/MusicBand.java -----
+package org.favour.model;
+
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.time.ZonedDateTime;
+import java.util.Objects;
+
+public class MusicBand implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private Long id;
+    private String name;
+    private Coordinates coordinates;
+    private ZonedDateTime creationDate;
+    private Long numberOfParticipants;
+    private Long singlesCount;
+    private MusicGenre genre;
+    private Album bestAlbum;
+    private transient StringProperty owner;
+    private transient boolean newOrUpdated = false;
+
+    // Default constructor (important for deserialization)
+    public MusicBand() {
+        this.owner = new SimpleStringProperty();
+    }
+
+    // Full constructor (existing one)
+    public MusicBand(Long id, String name, Coordinates coordinates, ZonedDateTime creationDate,
+                     Long numberOfParticipants, Long singlesCount, MusicGenre genre, Album bestAlbum, String owner) {
+        this.id = id;
+        this.name = name;
+        this.coordinates = coordinates;
+        this.creationDate = creationDate;
+        this.numberOfParticipants = numberOfParticipants;
+        this.singlesCount = singlesCount;
+        this.genre = genre;
+        this.bestAlbum = bestAlbum;
+        this.owner = new SimpleStringProperty(owner);
+    }
+
+    // NEW CONVENIENCE CONSTRUCTOR TO MATCH THE PROBLEMATIC CALL
+    public MusicBand(String name, Coordinates coordinates, int numberOfParticipants, int singlesCount,
+                     MusicGenre genre, Album bestAlbum, String owner) {
+        // Delegate to the full constructor
+        // Pass null for id and creationDate (server will assign)
+        // Cast int parameters to Long
+        this(null, name, coordinates, null,
+                (long) numberOfParticipants, (long) singlesCount, // Cast int to Long
+                genre, bestAlbum, owner);
+    }
+
+    // --- Getters and Setters ---
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Coordinates getCoordinates() {
+        return coordinates;
+    }
+
+    public void setCoordinates(Coordinates coordinates) {
+        this.coordinates = coordinates;
+    }
+
+    public ZonedDateTime getCreationDate() {
+        return creationDate;
+    }
+
+    public void setCreationDate(ZonedDateTime creationDate) {
+        this.creationDate = creationDate;
+    }
+
+    public Long getNumberOfParticipants() {
+        return numberOfParticipants;
+    }
+
+    public void setNumberOfParticipants(Long numberOfParticipants) {
+        this.numberOfParticipants = numberOfParticipants;
+    }
+
+    public Long getSinglesCount() {
+        return singlesCount;
+    }
+
+    public void setSinglesCount(Long singlesCount) {
+        this.singlesCount = singlesCount;
+    }
+
+    public MusicGenre getGenre() {
+        return genre;
+    }
+
+    public void setGenre(MusicGenre genre) {
+        this.genre = genre;
+    }
+
+    public Album getBestAlbum() {
+        return bestAlbum;
+    }
+
+    public void setBestAlbum(Album bestAlbum) {
+        this.bestAlbum = bestAlbum;
+    }
+
+    public String getOwner() {
+        return owner.get();
+    }
+
+    public void setOwner(String owner) {
+        this.owner.set(owner);
+    }
+
+    public StringProperty ownerProperty() {
+        return owner;
+    }
+
+    public boolean isNewOrUpdated() {
+        return newOrUpdated;
+    }
+
+    public void setNewOrUpdated(boolean newOrUpdated) {
+        this.newOrUpdated = newOrUpdated;
+    }
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        MusicBand musicBand = (MusicBand) o;
+        return Objects.equals(id, musicBand.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
+    public String toString() {
+        return "MusicBand{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", coordinates=" + coordinates +
+                ", creationDate=" + creationDate +
+                ", numberOfParticipants=" + numberOfParticipants +
+                ", singlesCount=" + singlesCount +
+                ", genre=" + genre +
+                ", bestAlbum=" + bestAlbum +
+                ", owner='" + getOwner() + '\'' +
+                ", newOrUpdated=" + newOrUpdated +
+                '}';
+    }
+
+    // Custom serialization for transient properties
+    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+        in.defaultReadObject();
+        this.owner = new SimpleStringProperty((String) in.readObject());
+    }
+
+    private void writeObject(ObjectOutputStream out) throws IOException {
+        out.defaultWriteObject();
+        out.writeObject(owner.get());
+    }
+}
+
+----- File: ./src/main/java/org/favour/client/MainAppController.java -----
+package org.favour.client;
+
+import javafx.application.Platform;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseButton;
+import javafx.scene.paint.Color;
+import javafx.scene.canvas.Canvas;
+import org.favour.client.components.MusicBandVisualizer;
+import org.favour.dto.RequestDTO;
+import org.favour.dto.ResponseDTO;
+import org.favour.model.MusicBand;
+import org.favour.model.MusicGenre;
+
+import java.io.IOException;
+import java.time.ZonedDateTime;
+import java.util.*;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
+public class MainAppController {
+
+    @FXML private Label currentUserLabel;
+    @FXML private TableView<MusicBand> musicBandTable;
+    @FXML private TextField filterField;
+    @FXML private TextField commandField;
+    @FXML private Label commandMessageLabel;
+    @FXML private Canvas visualizationCanvas;
+    @FXML private MusicBandVisualizer visualizer; // Custom component
+    @FXML private Label visualizationInfoLabel;
+    @FXML private ContextMenu tableContextMenu;
+    @FXML private MenuItem editMenuItem;
+    @FXML private MenuItem deleteMenuItem;
+    @FXML private ComboBox<String> languageComboBox;
+    @FXML private TabPane mainTabPane;
+    @FXML private Tab tableTab;
+    @FXML private Tab visualizationTab;
+
+    private String currentUsername;
+    private ObservableList<MusicBand> musicBandData = FXCollections.observableArrayList();
+    private FilteredList<MusicBand> filteredData;
+    private ScheduledExecutorService refreshExecutor;
+    private Map<String, Color> userColors = new HashMap<>(); // To assign unique colors to users
+
+    private Map<String, Locale> supportedLocales = new LinkedHashMap<>();
+    private MainApplication mainApp;
+
+
+    public MainAppController() {
+        supportedLocales.put("English (US)", new Locale("en", "US"));
+        supportedLocales.put("Русский", new Locale("ru"));
+        supportedLocales.put("Português", new Locale("pt"));
+        supportedLocales.put("Italiano", new Locale("it"));
+    }
+
+    public void setMainApp(MainApplication mainApp) {
+        this.mainApp = mainApp;
+    }
+
+    public void setCurrentUser(String username) {
+        this.currentUsername = username;
+        currentUserLabel.setText(Resources.getFormattedString("main.welcomeMessage", username));
+    }
+
+    public String getCurrentUser() {
+        return currentUsername;
+    }
+
+    @FXML
+    public void initialize() {
+        visualizer = new MusicBandVisualizer(visualizationCanvas); // Initialize the custom canvas
+        visualizer.setOnMouseClicked(event -> {
+            if (event.getButton() == MouseButton.PRIMARY) {
+                MusicBand band = visualizer.getBandAt(event.getX(), event.getY());
+                if (band != null) {
+                    showBandInfo(band);
+                } else {
+                    visualizationInfoLabel.setText("");
+                }
+            }
+        });
+
+        setupTable();
+        setupFilteringAndSorting();
+        setupLocaleComboBox();
+
+        // Periodically refresh the data
+        refreshExecutor = Executors.newSingleThreadScheduledExecutor();
+        refreshExecutor.scheduleAtFixedRate(this::fetchMusicBandData, 0, 5, TimeUnit.SECONDS);
+
+        // Context menu for table
+        musicBandTable.setContextMenu(tableContextMenu);
+        editMenuItem.disableProperty().bind(musicBandTable.getSelectionModel().selectedItemProperty().isNull().or(
+                musicBandTable.getSelectionModel().selectedItemProperty().asString().isEmpty().or(
+                        musicBandTable.getSelectionModel().selectedItemProperty().get().ownerProperty().isNotEqualTo(currentUsername)
+                )
+        ));
+        deleteMenuItem.disableProperty().bind(musicBandTable.getSelectionModel().selectedItemProperty().isNull().or(
+                musicBandTable.getSelectionModel().selectedItemProperty().asString().isEmpty().or(
+                        musicBandTable.getSelectionModel().selectedItemProperty().get().ownerProperty().isNotEqualTo(currentUsername)
+                )
+        ));
+        updateLocalizedTexts(); // Initial localization update
+    }
+
+    private void setupLocaleComboBox() {
+        languageComboBox.setItems(FXCollections.observableArrayList(supportedLocales.keySet()));
+        languageComboBox.getSelectionModel().select(getDisplayNameForLocale(Resources.getCurrentLocale())); // Select current locale
+
+        languageComboBox.setOnAction(event -> {
+            String selectedLang = languageComboBox.getSelectionModel().getSelectedItem();
+            if (selectedLang != null) {
+                Locale newLocale = supportedLocales.get(selectedLang);
+                if (!newLocale.equals(Resources.getCurrentLocale())) {
+                    Resources.setLocale(newLocale);
+                    if (mainApp != null) {
+                        try {
+                            mainApp.showMainAppView(currentUsername); // Reloads the main view with new locale
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                            commandMessageLabel.setText("Error reloading view after locale change.");
+                        }
+                    }
+                    fetchMusicBandData(); // Refresh data for new locale formatting
+                }
+            }
+        });
+    }
+
+    private String getDisplayNameForLocale(Locale locale) {
+        for (Map.Entry<String, Locale> entry : supportedLocales.entrySet()) {
+            if (entry.getValue().equals(locale)) {
+                return entry.getKey();
+            }
+        }
+        return "English (US)"; // Default
+    }
+
+    private void updateLocalizedTexts() {
+        currentUserLabel.setText(Resources.getFormattedString("main.welcomeMessage", currentUsername));
+        tableTab.setText(Resources.getString("main.tableTab"));
+        visualizationTab.setText(Resources.getString("main.visualizationTab"));
+        filterField.setPromptText(Resources.getString("main.filterPrompt"));
+        commandField.setPromptText(Resources.getString("main.enterCommandPrompt"));
+
+        // Update table column headers
+        musicBandTable.getColumns().forEach(column -> {
+            String id = column.getId();
+            if (id != null) {
+                column.setText(Resources.getString("table." + id + "Column"));
+            }
+        });
+        editMenuItem.setText(Resources.getString("main.editMenuItem"));
+        deleteMenuItem.setText(Resources.getString("main.deleteMenuItem"));
+    }
+
+    private void setupTable() {
+        musicBandTable.getColumns().clear();
+
+        TableColumn<MusicBand, Long> idColumn = new TableColumn<>("ID");
+        idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        idColumn.setId("id");
+
+        TableColumn<MusicBand, String> nameColumn = new TableColumn<>("Name");
+        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+        nameColumn.setId("name");
+
+        TableColumn<MusicBand, String> xCoordColumn = new TableColumn<>("X");
+        xCoordColumn.setCellValueFactory(cellData -> new SimpleStringProperty(Resources.getNumberFormat().format(cellData.getValue().getCoordinates().getX())));
+        xCoordColumn.setId("coordinatesX");
+
+        TableColumn<MusicBand, String> yCoordColumn = new TableColumn<>("Y");
+        yCoordColumn.setCellValueFactory(cellData -> new SimpleStringProperty(Resources.getNumberFormat().format(cellData.getValue().getCoordinates().getY())));
+        yCoordColumn.setId("coordinatesY");
+
+        TableColumn<MusicBand, String> creationDateColumn = new TableColumn<>("Creation Date");
+        creationDateColumn.setCellValueFactory(cellData -> new SimpleStringProperty(Resources.getDateTimeFormatter().format(cellData.getValue().getCreationDate())));
+        creationDateColumn.setId("creationDate");
+
+        TableColumn<MusicBand, String> participantsColumn = new TableColumn<>("Participants");
+        participantsColumn.setCellValueFactory(cellData -> new SimpleStringProperty(Resources.getNumberFormat().format(cellData.getValue().getNumberOfParticipants())));
+        participantsColumn.setId("participants");
+
+        TableColumn<MusicBand, String> singlesColumn = new TableColumn<>("Singles");
+        singlesColumn.setCellValueFactory(cellData -> new SimpleStringProperty(Resources.getNumberFormat().format(cellData.getValue().getSinglesCount())));
+        singlesColumn.setId("singles");
+
+        TableColumn<MusicBand, MusicGenre> genreColumn = new TableColumn<>("Genre");
+        genreColumn.setCellValueFactory(new PropertyValueFactory<>("genre"));
+        genreColumn.setId("genre");
+
+        TableColumn<MusicBand, String> albumNameColumn = new TableColumn<>("Album Name");
+        albumNameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getBestAlbum() != null ? cellData.getValue().getBestAlbum().getName() : "N/A"));
+        albumNameColumn.setId("albumName");
+
+        TableColumn<MusicBand, String> albumTracksColumn = new TableColumn<>("Album Tracks");
+        albumTracksColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getBestAlbum() != null ? Resources.getNumberFormat().format(cellData.getValue().getBestAlbum().getTracks()) : "N/A"));
+        albumTracksColumn.setId("albumTracks");
+
+        TableColumn<MusicBand, String> albumLengthColumn = new TableColumn<>("Album Length");
+        albumLengthColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getBestAlbum() != null && cellData.getValue().getBestAlbum().getLength() != null ? Resources.getNumberFormat().format(cellData.getValue().getBestAlbum().getLength()) : "N/A"));
+        albumLengthColumn.setId("albumLength");
+
+        TableColumn<MusicBand, String> ownerColumn = new TableColumn<>("Owner");
+        ownerColumn.setCellValueFactory(new PropertyValueFactory<>("owner"));
+        ownerColumn.setId("owner");
+
+
+        musicBandTable.getColumns().addAll(idColumn, nameColumn, xCoordColumn, yCoordColumn,
+                creationDateColumn, participantsColumn, singlesColumn, genreColumn,
+                albumNameColumn, albumTracksColumn, albumLengthColumn, ownerColumn);
+    }
+
+    private void setupFilteringAndSorting() {
+        filteredData = new FilteredList<>(musicBandData, p -> true);
+
+        filterField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredData.setPredicate(musicBand -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String lowerCaseFilter = newValue.toLowerCase();
+
+                return String.valueOf(musicBand.getId()).contains(lowerCaseFilter) ||
+                        musicBand.getName().toLowerCase().contains(lowerCaseFilter) ||
+                        String.valueOf(musicBand.getCoordinates().getX()).contains(lowerCaseFilter) ||
+                        String.valueOf(musicBand.getCoordinates().getY()).contains(lowerCaseFilter) ||
+                        String.valueOf(musicBand.getNumberOfParticipants()).contains(lowerCaseFilter) ||
+                        String.valueOf(musicBand.getSinglesCount()).contains(lowerCaseFilter) ||
+                        musicBand.getGenre().name().toLowerCase().contains(lowerCaseFilter) ||
+                        (musicBand.getBestAlbum() != null && musicBand.getBestAlbum().getName().toLowerCase().contains(lowerCaseFilter)) ||
+                        (musicBand.getOwner() != null && musicBand.getOwner().toLowerCase().contains(lowerCaseFilter));
+            });
+        });
+
+        SortedList<MusicBand> sortedData = new SortedList<>(filteredData);
+        sortedData.comparatorProperty().bind(musicBandTable.comparatorProperty());
+        musicBandTable.setItems(sortedData);
+    }
+
+    public void initializeData() {
+        fetchMusicBandData();
+    }
+
+    private void fetchMusicBandData() {
+        RequestDTO request = new RequestDTO();
+        request.command = "show";
+        request.login = currentUsername;
+        request.password = "dummy";
+
+        try {
+            ResponseDTO response = ClientNetworkManager.sendRequest(request);
+            if (response.success && response.payload instanceof ObservableList) {
+                Platform.runLater(() -> {
+                    musicBandData.setAll((ObservableList<MusicBand>) response.payload);
+                    assignUserColors(musicBandData);
+                    visualizer.drawMusicBands(musicBandData, userColors);
+                });
+            } else if (response.payload instanceof String) {
+                Platform.runLater(() -> commandMessageLabel.setText(response.payload.toString()));
+            } else {
+                Platform.runLater(() -> commandMessageLabel.setText("Failed to fetch data: " + response.payload));
+            }
+        } catch (Exception e) {
+            Platform.runLater(() -> commandMessageLabel.setText("Connection error: " + e.getMessage()));
+            e.printStackTrace();
+        }
+    }
+
+    private void assignUserColors(ObservableList<MusicBand> bands) {
+        Color[] colors = {Color.RED, Color.BLUE, Color.GREEN, Color.ORANGE, Color.PURPLE, Color.CYAN};
+        int colorIndex = 0;
+        for (MusicBand band : bands) {
+            if (!userColors.containsKey(band.getOwner())) {
+                userColors.put(band.getOwner(), colors[colorIndex % colors.length]);
+                colorIndex++;
+            }
+        }
+    }
+
+    @FXML
+    private void handleCommandEnter(ActionEvent event) {
+        handleExecuteCommand();
+    }
+
+    @FXML
+    private void handleExecuteCommand() {
+        String commandLine = commandField.getText().trim();
+        if (commandLine.isEmpty()) {
+            commandMessageLabel.setText("Command cannot be empty.");
+            return;
+        }
+
+        String[] parts = commandLine.split("\\s+", 2);
+        String command = parts[0];
+        String[] args = parts.length > 1 ? parts[1].split("\\s+") : new String[0];
+
+        RequestDTO request = new RequestDTO();
+        request.command = command;
+        request.args = args;
+        request.login = currentUsername;
+        request.password = "dummy";
+
+        if ("add".equalsIgnoreCase(command) || "update".equalsIgnoreCase(command) || "remove_by_id".equalsIgnoreCase(command)) {
+            if ("add".equalsIgnoreCase(command)) {
+                showMusicBandInputDialog(null);
+                return;
+            } else if ("update".equalsIgnoreCase(command)) {
+                MusicBand selectedBand = musicBandTable.getSelectionModel().getSelectedItem();
+                if (selectedBand == null) {
+                    commandMessageLabel.setText("Select a band to update.");
+                    return;
+                }
+                showMusicBandInputDialog(selectedBand);
+                return;
+            } else if ("remove_by_id".equalsIgnoreCase(command) && args.length > 0) {
+                try {
+                    // CHANGED: Use Long.parseLong for request.id
+                    request.id = Long.parseLong(args[0]);
+                } catch (NumberFormatException e) {
+                    commandMessageLabel.setText("Invalid ID for remove_by_id command.");
+                    return;
+                }
+            }
+        }
+
+        sendClientRequest(request);
+    }
+
+    private void sendClientRequest(RequestDTO request) {
+        try {
+            ResponseDTO response = ClientNetworkManager.sendRequest(request);
+            Platform.runLater(() -> {
+                commandMessageLabel.setText(response.payload.toString());
+                if (response.success) {
+                    fetchMusicBandData();
+                }
+            });
+        } catch (IOException e) {
+            Platform.runLater(() -> commandMessageLabel.setText("Connection error: " + e.getMessage()));
+            e.printStackTrace();
+        } catch (ClassNotFoundException e) {
+            Platform.runLater(() -> commandMessageLabel.setText("Data format error: " + e.getMessage()));
+            e.printStackTrace();
+        }
+    }
+
+
+    @FXML
+    private void clearFilter() {
+        filterField.clear();
+    }
+
+    @FXML
+    private void handleLogout() {
+        if (refreshExecutor != null && !refreshExecutor.isShutdown()) {
+            refreshExecutor.shutdownNow();
+        }
+        if (mainApp != null) {
+            try {
+                mainApp.showLoginView();
+            } catch (IOException e) {
+                e.printStackTrace();
+                commandMessageLabel.setText("Error logging out.");
+            }
+        }
+    }
+
+    private void showBandInfo(MusicBand band) {
+        String info = String.format(
+                "ID: %d\nName: %s\nOwner: %s\nCoordinates: (%.0f, %.0f)\nParticipants: %d\nGenre: %s",
+                band.getId(), band.getName(), band.getOwner(),
+                (double)band.getCoordinates().getX(), (double)band.getCoordinates().getY(),
+                band.getNumberOfParticipants(), band.getGenre().name()
+        );
+        visualizationInfoLabel.setText(info);
+    }
+
+    @FXML
+    private void handleEditMusicBand() {
+        MusicBand selectedBand = musicBandTable.getSelectionModel().getSelectedItem();
+        if (selectedBand != null) {
+            showMusicBandInputDialog(selectedBand);
+        } else {
+            commandMessageLabel.setText("Please select a band to edit from the table.");
+        }
+    }
+
+    @FXML
+    private void handleDeleteMusicBand() {
+        MusicBand selectedBand = musicBandTable.getSelectionModel().getSelectedItem();
+        if (selectedBand != null) {
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle(Resources.getString("main.confirmDeleteTitle"));
+            alert.setHeaderText(Resources.getFormattedString("main.confirmDeleteHeader", selectedBand.getName()));
+            alert.setContentText(Resources.getString("main.confirmDeleteContent"));
+
+            alert.showAndWait().ifPresent(response -> {
+                if (response == ButtonType.OK) {
+                    RequestDTO request = new RequestDTO();
+                    request.command = "remove_by_id";
+                    request.id = selectedBand.getId();
+                    request.login = currentUsername;
+                    request.password = "dummy";
+                    sendClientRequest(request);
+                }
+            });
+        } else {
+            commandMessageLabel.setText("Please select a band to delete from the table.");
+        }
+    }
+
+    private void showMusicBandInputDialog(MusicBand bandToEdit) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/music_band_input_dialog.fxml"),
+                    ResourceBundle.getBundle("locales.messages", Resources.getCurrentLocale()));
+            DialogPane dialogPane = loader.load();
+            MusicBandInputDialogController controller = loader.getController();
+
+            Dialog<MusicBand> dialog = new Dialog<>();
+            dialog.setDialogPane(dialogPane);
+            dialog.setTitle(bandToEdit == null ? Resources.getString("bandInput.addTitle") : Resources.getString("bandInput.editTitle"));
+
+            controller.setMainAppController(this, dialog);
+
+            if (bandToEdit != null) {
+                controller.setMusicBand(bandToEdit);
+            }
+
+            dialog.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+            commandMessageLabel.setText("Error opening music band input dialog.");
+        }
+    }
+
+    public void handleMusicBandSubmission(RequestDTO request) {
+        sendClientRequest(request);
+    }
+
+    public void stopRefreshing() {
+        if (refreshExecutor != null && !refreshExecutor.isShutdown()) {
+            refreshExecutor.shutdownNow();
+        }
+    }
+}
+
+----- File: ./src/main/java/org/favour/client/MainApplication.java -----
+package org.favour.client;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.util.Locale;
+import java.util.ResourceBundle;
+
+public class MainApplication extends Application {
+
+    private Stage stage;
+    private String currentUsername; // Keep track of logged-in user
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        this.stage = primaryStage;
+        this.stage.setMinHeight(400); // Set minimum height for the stage
+        this.stage.setMinWidth(600);  // Set minimum width for the stage
+
+        // Initialize Resources with a default locale (e.g., English US)
+        Resources.setLocale(new Locale("en", "US"));
+
+        showLoginView();
+    }
+
+    public void showLoginView() throws IOException {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/fxml/auth_view.fxml"),
+                ResourceBundle.getBundle("locales.messages", Resources.getCurrentLocale())
+        );
+        Scene scene = new Scene(loader.load());
+        stage.setScene(scene);
+        stage.setTitle(Resources.getString("auth.title"));
+        stage.show();
+
+        AuthController controller = loader.getController();
+        controller.setMainApp(this);
+    }
+
+    public void showMainAppView(String username) throws IOException {
+        this.currentUsername = username; // Store the logged-in username
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/fxml/main_app_view.fxml"),
+                ResourceBundle.getBundle("locales.messages", Resources.getCurrentLocale())
+        );
+        Scene scene = new Scene(loader.load());
+        stage.setScene(scene);
+        stage.setTitle(Resources.getString("main.title"));
+        stage.show();
+
+        MainAppController controller = loader.getController();
+        controller.setMainApp(this); // ADDED: Pass the MainApplication instance to MainAppController
+        controller.setCurrentUser(username); // Pass the username to the main app controller
+        controller.initializeData(); // Fetch initial data for the table
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    // REMOVED: The problematic static refreshUIForLocaleChange method.
+    // REMOVED: The setStage method as it's no longer needed for static refresh.
+}
+
+----- File: ./src/main/java/org/favour/client/ClientNetworkManager.java -----
+package org.favour.client;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import org.favour.dto.RequestDTO;
+import org.favour.dto.ResponseDTO;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.*;
+import java.net.Socket;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+
+public class ClientNetworkManager {
+    private static final Logger logger = LoggerFactory.getLogger(ClientNetworkManager.class);
+    private static final String SERVER_ADDRESS = "localhost"; // Or get from config/input
+    private static final int SERVER_PORT = 12345; // Or get from config/input
+    private static final int TIMEOUT_MILLIS = 5000; // 5 seconds timeout
+
+    private static ObjectMapper objectMapper = new ObjectMapper();
+
+    static {
+        objectMapper.registerModule(new JavaTimeModule());
+        objectMapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
+    }
+
+    public static ResponseDTO sendRequest(RequestDTO request) throws IOException, ClassNotFoundException {
+        try (Socket socket = new Socket(SERVER_ADDRESS, SERVER_PORT)) {
+            socket.setSoTimeout(TIMEOUT_MILLIS); // Set read timeout
+
+            OutputStream os = socket.getOutputStream();
+            InputStream is = socket.getInputStream();
+
+            // Send request as JSON
+            String requestJson = objectMapper.writeValueAsString(request);
+            logger.info("Sending request: {}", requestJson);
+            DataOutputStream dos = new DataOutputStream(os);
+            dos.writeUTF(requestJson);
+            dos.flush();
+
+            // Receive response as JSON
+            DataInputStream dis = new DataInputStream(is);
+            String responseJson = dis.readUTF();
+            logger.info("Received response: {}", responseJson);
+
+            return objectMapper.readValue(responseJson, ResponseDTO.class);
+
+        } catch (SocketTimeoutException e) {
+            logger.error("Server communication timed out: {}", e.getMessage());
+            return new ResponseDTO(false, "Server did not respond in time.");
+        } catch (SocketException e) {
+            logger.error("Socket error during communication: {}", e.getMessage());
+            return new ResponseDTO(false, "Network error: " + e.getMessage());
+        } catch (IOException e) {
+            logger.error("I/O error during communication: {}", e.getMessage());
+            return new ResponseDTO(false, "Communication error: " + e.getMessage());
+        }
+    }
+}
+
+----- File: ./src/main/java/org/favour/client/AuthController.java -----
+// In AuthController.java
+
+package org.favour.client;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ComboBox;
+import javafx.collections.FXCollections;
+import org.favour.dto.RequestDTO;
+import org.favour.dto.ResponseDTO;
+
+import java.io.IOException;
+import java.util.Locale; // Import Locale
+import java.util.Map; // Import Map if using it for supportedLocales
+
+public class AuthController {
+
+    @FXML private TextField usernameField;
+    @FXML private PasswordField passwordField;
+    @FXML private Label messageLabel;
+    @FXML private ComboBox<String> languageComboBox; // Assuming you have this in auth_view.fxml
+
+    private MainApplication mainApp; // Field to hold the MainApplication instance
+
+    // Map to store supported locales (you might have this in Resources or MainApplication already)
+    private Map<String, Locale> supportedLocales;
+
+    @FXML
+    public void initialize() {
+        // Initialize the supportedLocales map if it's not set via setMainApp
+        // This is a basic example; ideally, this would come from a central place like Resources.
+        supportedLocales = Resources.getSupportedLocales(); // Assuming Resources provides this
+
+        languageComboBox.setItems(FXCollections.observableArrayList(supportedLocales.keySet()));
+        languageComboBox.getSelectionModel().select(Resources.getDisplayNameForLocale(Resources.getCurrentLocale())); // Select current locale
+
+        languageComboBox.setOnAction(event -> {
+            String selectedLang = languageComboBox.getSelectionModel().getSelectedItem();
+            if (selectedLang != null) {
+                Locale newLocale = supportedLocales.get(selectedLang);
+                if (!newLocale.equals(Resources.getCurrentLocale())) {
+                    Resources.setLocale(newLocale);
+                    // Reload the current view to apply new locale
+                    // This is usually done by calling back to the MainApplication
+                    if (mainApp != null) {
+                        try {
+                            mainApp.showLoginView(); // Reloads the login view with new locale
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                            messageLabel.setText("Error reloading view after locale change.");
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // ADD THIS METHOD:
+    public void setMainApp(MainApplication mainApp) {
+        this.mainApp = mainApp;
+    }
+
+    @FXML
+    private void handleLogin(ActionEvent event) {
+        String username = usernameField.getText();
+        String password = passwordField.getText();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            messageLabel.setText(Resources.getString("auth.enterLoginPrompt")); // Reusing this key for a more general message
+            return;
+        }
+
+        RequestDTO request = new RequestDTO();
+        request.command = "login";
+        request.login = username;
+        request.password = password;
+
+        try {
+            ResponseDTO response = ClientNetworkManager.sendRequest(request);
+            if (response.success) {
+                messageLabel.setText(Resources.getString("auth.loginSuccess"));
+                if (mainApp != null) {
+                    mainApp.showMainAppView(username); // Navigate to main application view
+                }
+            } else {
+                messageLabel.setText(Resources.getString("auth.loginFailed"));
+            }
+        } catch (IOException | ClassNotFoundException e) {
+            messageLabel.setText(Resources.getString("error.connection") + ": " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleRegister(ActionEvent event) {
+        String username = usernameField.getText();
+        String password = passwordField.getText();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            messageLabel.setText(Resources.getString("auth.enterLoginPrompt")); // Reusing for general message
+            return;
+        }
+
+        RequestDTO request = new RequestDTO();
+        request.command = "register";
+        request.login = username;
+        request.password = password;
+
+        try {
+            ResponseDTO response = ClientNetworkManager.sendRequest(request);
+            if (response.success) {
+                messageLabel.setText(Resources.getString("auth.registerSuccess"));
+                // Optionally clear fields or navigate to login
+                usernameField.clear();
+                passwordField.clear();
+            } else {
+                messageLabel.setText(Resources.getString("auth.registerFailed"));
+            }
+        } catch (IOException | ClassNotFoundException e) {
+            messageLabel.setText(Resources.getString("error.connection") + ": " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+
+----- File: ./src/main/java/org/favour/client/Resources.java -----
+package org.favour.client;
+
+import java.text.NumberFormat;
+import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
+import java.util.*;
+
+public class Resources {
+
+    private static Locale currentLocale;
+    private static ResourceBundle messages;
+
+    // ADD THESE FIELDS AND STATIC INITIALIZER BLOCK
+    private static Map<String, Locale> supportedLocales = new LinkedHashMap<>();
+
+    static {
+        // Initialize the map with your supported locales
+        supportedLocales.put("English (US)", new Locale("en", "US"));
+        supportedLocales.put("Русский", new Locale("ru"));
+        supportedLocales.put("Português", new Locale("pt"));
+        supportedLocales.put("Italiano", new Locale("it"));
+        // Add any other locales your application supports
+    }
+
+    // Existing constructor (if any) or simply ensure currentLocale is initialized
+    // It's usually better to initialize currentLocale via setLocale() or in start() of MainApplication
+    // For now, let's ensure a default if it's accessed before explicit setting.
+    // If not already set, default to US English
+    static {
+        if (currentLocale == null) {
+            setLocale(new Locale("en", "US"));
+        }
+    }
+
+
+    public static void setLocale(Locale locale) {
+        currentLocale = locale;
+        messages = ResourceBundle.getBundle("locales.messages", currentLocale);
+    }
+
+    public static Locale getCurrentLocale() {
+        return currentLocale;
+    }
+
+    public static String getString(String key) {
+        try {
+            return messages.getString(key);
+        } catch (MissingResourceException e) {
+            System.err.println("Missing resource key: " + key + " for locale " + currentLocale);
+            return "!" + key + "!"; // Return a marker if key is missing
+        }
+    }
+
+    public static String getFormattedString(String key, Object... args) {
+        String format = getString(key);
+        return String.format(format, args);
+    }
+
+    public static NumberFormat getNumberFormat() {
+        return NumberFormat.getNumberInstance(currentLocale);
+    }
+
+    public static DateTimeFormatter getDateTimeFormatter() {
+        // You can adjust the format style as needed (e.g., SHORT, MEDIUM, LONG, FULL)
+        return DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM).withLocale(currentLocale);
+    }
+
+    // ADD THESE METHODS
+    public static Map<String, Locale> getSupportedLocales() {
+        return supportedLocales;
+    }
+
+    public static String getDisplayNameForLocale(Locale locale) {
+        for (Map.Entry<String, Locale> entry : supportedLocales.entrySet()) {
+            if (entry.getValue().equals(locale)) {
+                return entry.getKey();
+            }
+        }
+        // Fallback: If for some reason the locale is not in our map, try to return its display name
+        // or a default, but this should ideally not happen if locale is part of supportedLocales.
+        return locale.getDisplayName(Locale.US); // Fallback to English display name
+    }
+}
+
+----- File: ./src/main/java/org/favour/client/components/MusicBandVisualizer.java -----
+package org.favour.client.components;
+
+import javafx.animation.FadeTransition;
+import javafx.animation.ParallelTransition;
+import javafx.animation.RotateTransition;
+import javafx.animation.ScaleTransition;
+import javafx.animation.TranslateTransition;
+import javafx.collections.ObservableList;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.paint.Color;
+import javafx.util.Duration;
+import org.favour.model.MusicBand;
+
+import java.util.Map;
+
+public class MusicBandVisualizer extends Canvas {
+
+    private GraphicsContext gc;
+    private ObservableList<MusicBand> bands;
+    private Map<String, Color> userColors;
+    private static final double SCALE_FACTOR = 0.1; // Adjust as needed
+    private MusicBand highlightedBand = null;
+
+    public MusicBandVisualizer(Canvas canvas) {
+        super(canvas.getWidth(), canvas.getHeight()); // Initialize with canvas dimensions
+        gc = this.getGraphicsContext2D();
+
+        // Bind canvas size to parent container (or set fixed size)
+        this.widthProperty().bind(canvas.widthProperty());
+        this.heightProperty().bind(canvas.heightProperty());
+
+        // This is crucial: copy handlers from the original canvas or set them here
+        this.setOnMouseClicked(canvas.getOnMouseClicked());
+        this.setOnMouseMoved(this::handleMouseMoved);
+
+        // Replace the original canvas with this custom one
+        // This usually means removing canvas from parent and adding this.
+        // In FXML, you can directly use <MusicBandVisualizer fx:id="visualizer" ... />
+        // and in initialize(), access it directly. For now, assume it's set programmatically.
+        // The FXML above uses Canvas directly, so you might need to swap it out or
+        // make MusicBandVisualizer extend Region and contain a Canvas internally.
+        // For simplicity now, let's assume `visualizationCanvas` is this custom component.
+    }
+
+    @Override
+    public boolean isResizable() {
+        return true;
+    }
+
+    @Override
+    public double prefWidth(double height) {
+        return getWidth();
+    }
+
+    @Override
+    public double prefHeight(double width) {
+        return getHeight();
+    }
+
+    public void drawMusicBands(ObservableList<MusicBand> bands, Map<String, Color> userColors) {
+        this.bands = bands;
+        this.userColors = userColors;
+        redraw();
+    }
+
+    private void redraw() {
+        gc.clearRect(0, 0, getWidth(), getHeight()); // Clear canvas
+
+        // Draw axes and grid (optional, but good for context)
+        drawGrid();
+
+        if (bands != null) {
+            for (MusicBand band : bands) {
+                drawBand(band);
+            }
+        }
+    }
+
+    private void drawGrid() {
+        gc.setStroke(Color.LIGHTGRAY);
+        gc.setLineWidth(0.5);
+
+        double centerX = getWidth() / 2;
+        double centerY = getHeight() / 2;
+
+        // X-axis
+        gc.strokeLine(0, centerY, getWidth(), centerY);
+        // Y-axis
+        gc.strokeLine(centerX, 0, centerX, getHeight());
+
+        // Draw grid lines
+        double gridSize = 50; // Pixels per grid line
+        for (double x = centerX; x < getWidth(); x += gridSize) {
+            gc.strokeLine(x, 0, x, getHeight());
+        }
+        for (double x = centerX; x > 0; x -= gridSize) {
+            gc.strokeLine(x, 0, x, getHeight());
+        }
+        for (double y = centerY; y < getHeight(); y += gridSize) {
+            gc.strokeLine(0, y, getWidth(), y);
+        }
+        for (double y = centerY; y > 0; y -= gridSize) {
+            gc.strokeLine(0, y, getWidth(), y);
+        }
+    }
+
+
+    private void drawBand(MusicBand band) {
+        double bandX = getWidth() / 2 + band.getCoordinates().getX() * SCALE_FACTOR;
+        double bandY = getHeight() / 2 - band.getCoordinates().getY() * SCALE_FACTOR; // Y-axis inverted in JavaFX
+
+        // Use participants count for size, with a minimum size
+        double size = Math.max(10, band.getNumberOfParticipants() * 0.5);
+
+        Color ownerColor = userColors.getOrDefault(band.getOwner(), Color.BLACK);
+        gc.setFill(ownerColor.deriveColor(1, 1, 1, 0.7)); // Semi-transparent
+        gc.setStroke(ownerColor);
+        gc.setLineWidth(2);
+
+        // Example: Draw an oval for the band
+        gc.fillOval(bandX - size / 2, bandY - size / 2, size, size);
+        gc.strokeOval(bandX - size / 2, bandY - size / 2, size, size);
+
+        // Draw a small indicator for the name or ID
+        gc.setFill(Color.BLACK);
+        gc.fillText(String.valueOf(band.getId()), bandX - 5, bandY + 5);
+
+        // Apply animation if this is a newly added/updated band
+        if (band.isNewOrUpdated()) {
+            applyAnimation(band, bandX, bandY, size);
+            band.setNewOrUpdated(false); // Reset flag after animation
+        }
+    }
+
+    private void applyAnimation(MusicBand band, double x, double y, double size) {
+        // Example: Scale and fade in animation
+        javafx.scene.shape.Circle animatedCircle = new javafx.scene.shape.Circle(x, y, size / 2,
+                userColors.getOrDefault(band.getOwner(), Color.BLACK).deriveColor(1, 1, 1, 0.7));
+
+        // Add to a temporary pane or directly to the scene graph to animate
+        // This is tricky with Canvas. A better approach is to use a Pane with Nodes
+        // or re-draw frames with animation effects within the Canvas.
+        // For simplicity and showing concept with Canvas, let's just trigger a visual effect.
+        // A direct animation on canvas elements is not trivial.
+        // If using a Pane, you would add `animatedCircle` to it.
+
+        // Placeholder for actual animation within the canvas if you want to implement it:
+        // You'd need a timeline and redraw logic that changes over time.
+        // For demonstration, we'll simulate a 'pop' effect on the existing drawn circle.
+        // In a real scenario, you'd use a Node like Circle and animate it.
+
+        // Simulating a "pop" by briefly drawing a larger circle and then redrawing the normal one.
+        // This will be very quick unless it's done via a proper JavaFX animation timeline.
+        gc.save();
+        gc.setFill(Color.YELLOW);
+        gc.setStroke(Color.ORANGE);
+        gc.setLineWidth(3);
+        gc.fillOval(x - size, y - size, size * 2, size * 2);
+        gc.strokeOval(x - size, y - size, size * 2, size * 2);
+        gc.restore();
+
+        // The above is a static draw. For *actual* animation, you need a JavaFX Timeline or Transition.
+        // This typically involves creating a Node (e.g., Circle, Rectangle) and animating its properties.
+        // Since we are drawing on a Canvas, you would redraw the canvas multiple times with changing parameters.
+
+        // Example: A more realistic approach would be to create a temporary JavaFX Node
+        // and animate it, then remove it. This requires the visualizer to be part of a Pane.
+
+        /*
+        // If Visualizer were a Pane instead of Canvas:
+        Circle tempCircle = new Circle(x, y, size / 2, ownerColor.deriveColor(1, 1, 1, 0.7));
+        tempCircle.setStroke(ownerColor);
+        tempCircle.setStrokeWidth(2);
+
+        this.getChildren().add(tempCircle); // Add to the visualizer pane
+
+        ScaleTransition st = new ScaleTransition(Duration.millis(300), tempCircle);
+        st.setFromX(0.5); st.setFromY(0.5);
+        st.setToX(1.2); st.setToY(1.2);
+        st.setCycleCount(2);
+        st.setAutoReverse(true);
+
+        FadeTransition ft = new FadeTransition(Duration.millis(600), tempCircle);
+        ft.setFromValue(0.0);
+        ft.setToValue(1.0);
+
+        ParallelTransition pt = new ParallelTransition(st, ft);
+        pt.setOnFinished(e -> this.getChildren().remove(tempCircle)); // Remove after animation
+        pt.play();
+        */
+    }
+
+
+    private void handleMouseMoved(MouseEvent event) {
+        MusicBand bandUnderMouse = getBandAt(event.getX(), event.getY());
+        if (bandUnderMouse != highlightedBand) {
+            highlightedBand = bandUnderMouse;
+            redraw(); // Redraw to remove/add highlight
+        }
+    }
+
+    public MusicBand getBandAt(double mouseX, double mouseY) {
+        if (bands == null) return null;
+
+        for (MusicBand band : bands) {
+            double bandX = getWidth() / 2 + band.getCoordinates().getX() * SCALE_FACTOR;
+            double bandY = getHeight() / 2 - band.getCoordinates().getY() * SCALE_FACTOR;
+            double size = Math.max(10, band.getNumberOfParticipants() * 0.5);
+
+            // Simple circular hit test
+            double distance = Math.sqrt(Math.pow(mouseX - bandX, 2) + Math.pow(mouseY - bandY, 2));
+            if (distance <= size / 2) {
+                return band;
+            }
+        }
+        return null;
+    }
+}
+
+----- File: ./src/main/java/org/favour/client/MusicBandInputDialogController.java -----
+package org.favour.client;
+
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import org.favour.dto.RequestDTO;
+import org.favour.model.Album;
+import org.favour.model.Coordinates;
+import org.favour.model.MusicBand;
+import org.favour.model.MusicGenre;
+
+public class MusicBandInputDialogController {
+
+    @FXML private TextField nameField;
+    @FXML private TextField xCoordField;
+    @FXML private TextField yCoordField;
+    @FXML private TextField participantsField;
+    @FXML private TextField singlesField;
+    @FXML private ComboBox<MusicGenre> genreComboBox;
+    @FXML private TextField albumNameField;
+    @FXML private TextField albumTracksField;
+    @FXML private TextField albumLengthField;
+    @FXML private ButtonType okButtonType;
+
+    private MusicBand musicBand;
+    private MainAppController mainAppController;
+    // CHANGED: From Dialog<?> to Dialog<MusicBand>
+    private Dialog<MusicBand> currentDialog; // Store the Dialog instance, now with correct type
+
+    @FXML
+    public void initialize() {
+        genreComboBox.setItems(FXCollections.observableArrayList(MusicGenre.values()));
+
+        xCoordField.textProperty().addListener((obs, oldVal, newVal) -> validateLong(xCoordField, newVal));
+        yCoordField.textProperty().addListener((obs, oldVal, newVal) -> validateLong(yCoordField, newVal));
+        participantsField.textProperty().addListener((obs, oldVal, newVal) -> validatePositiveInt(participantsField, newVal));
+        singlesField.textProperty().addListener((obs, oldVal, newVal) -> validatePositiveInt(singlesField, newVal));
+        albumTracksField.textProperty().addListener((obs, oldVal, newVal) -> validatePositiveInt(albumTracksField, newVal));
+        albumLengthField.textProperty().addListener((obs, oldVal, newVal) -> validateOptionalInt(albumLengthField, newVal));
+    }
+
+    public void setMusicBand(MusicBand band) {
+        this.musicBand = band;
+        if (band != null) {
+            nameField.setText(band.getName());
+            xCoordField.setText(String.valueOf(band.getCoordinates().getX()));
+            yCoordField.setText(String.valueOf(band.getCoordinates().getY()));
+            participantsField.setText(String.valueOf(band.getNumberOfParticipants()));
+            singlesField.setText(String.valueOf(band.getSinglesCount()));
+            genreComboBox.setValue(band.getGenre());
+            if (band.getBestAlbum() != null) {
+                albumNameField.setText(band.getBestAlbum().getName());
+                albumTracksField.setText(String.valueOf(band.getBestAlbum().getTracks()));
+                albumLengthField.setText(band.getBestAlbum().getLength() != null ? String.valueOf(band.getBestAlbum().getLength()) : "");
+            } else {
+                albumNameField.clear();
+                albumTracksField.clear();
+                albumLengthField.clear();
+            }
+        } else {
+            nameField.clear();
+            xCoordField.clear();
+            yCoordField.clear();
+            participantsField.clear();
+            singlesField.clear();
+            genreComboBox.setValue(null);
+            albumNameField.clear();
+            albumTracksField.clear();
+            albumLengthField.clear();
+        }
+    }
+
+    // CHANGED: From Dialog<?> dialog to Dialog<MusicBand> dialog
+    public void setMainAppController(MainAppController controller, Dialog<MusicBand> dialog) {
+        this.mainAppController = controller;
+        this.currentDialog = dialog;
+
+        if (this.currentDialog != null) {
+            this.currentDialog.setResultConverter(dialogButton -> {
+                if (dialogButton == okButtonType) {
+                    return processResult(); // Now this matches the Dialog<MusicBand> type
+                }
+                return null;
+            });
+        }
+    }
+
+    private MusicBand processResult() {
+        try {
+            if (nameField.getText().isEmpty() || xCoordField.getText().isEmpty() ||
+                    yCoordField.getText().isEmpty() || participantsField.getText().isEmpty() ||
+                    singlesField.getText().isEmpty() || genreComboBox.getValue() == null) {
+                showAlert("Validation Error", "Please fill in all required fields.");
+                return null;
+            }
+
+            String name = nameField.getText();
+            long x = Long.parseLong(xCoordField.getText());
+            long y = Long.parseLong(yCoordField.getText());
+            Coordinates coords = new Coordinates(x, y);
+
+            int participants = Integer.parseInt(participantsField.getText());
+            int singles = Integer.parseInt(singlesField.getText());
+            MusicGenre genre = genreComboBox.getValue();
+
+            Album album = null;
+            if (!albumNameField.getText().isEmpty()) {
+                String albumName = albumNameField.getText();
+                if (albumTracksField.getText().isEmpty()) {
+                    showAlert("Validation Error", "Album name provided, but Album Tracks is empty.");
+                    return null;
+                }
+                int albumTracks = Integer.parseInt(albumTracksField.getText());
+                Integer albumLength = albumLengthField.getText().isEmpty() ? null : Integer.parseInt(albumLengthField.getText());
+                album = new Album(albumName, albumTracks, albumLength);
+            }
+
+            MusicBand newBand = new MusicBand(name, coords, participants, singles, genre, album, mainAppController.getCurrentUser());
+            if (musicBand != null) {
+                newBand.setId(musicBand.getId());
+                newBand.setCreationDate(musicBand.getCreationDate());
+            }
+
+            RequestDTO request = new RequestDTO();
+            request.login = mainAppController.getCurrentUser();
+            request.password = "dummy";
+            request.musicBand = newBand;
+
+            if (musicBand == null) {
+                request.command = "add";
+            } else {
+                request.command = "update";
+                request.id = musicBand.getId();
+            }
+            mainAppController.handleMusicBandSubmission(request);
+            return newBand;
+        } catch (NumberFormatException e) {
+            showAlert("Invalid Input", "Please enter valid numbers for numeric fields: " + e.getMessage());
+            return null;
+        } catch (IllegalArgumentException e) {
+            showAlert("Invalid Input", e.getMessage());
+            return null;
+        }
+    }
+
+    private void validateLong(TextField field, String text) {
+        if (!text.isEmpty()) {
+            try {
+                Long.parseLong(text);
+                field.setStyle(null);
+            } catch (NumberFormatException e) {
+                field.setStyle("-fx-border-color: red;");
+            }
+        } else {
+            field.setStyle("-fx-border-color: red;");
+        }
+    }
+
+    private void validatePositiveInt(TextField field, String text) {
+        if (!text.isEmpty()) {
+            try {
+                int value = Integer.parseInt(text);
+                if (value <= 0) {
+                    field.setStyle("-fx-border-color: red;");
+                } else {
+                    field.setStyle(null);
+                }
+            } catch (NumberFormatException e) {
+                field.setStyle("-fx-border-color: red;");
+            }
+        } else {
+            field.setStyle("-fx-border-color: red;");
+        }
+    }
+
+    private void validateOptionalInt(TextField field, String text) {
+        if (!text.isEmpty()) {
+            try {
+                Integer.parseInt(text);
+                field.setStyle(null);
+            } catch (NumberFormatException e) {
+                field.setStyle("-fx-border-color: red;");
+            }
+        } else {
+            field.setStyle(null);
+        }
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+}
+
